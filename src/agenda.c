@@ -53,6 +53,7 @@ void list_contacts(Agenda* self) {
     for(int i = 0; i < self->quantContacts; i++) {
         printf("\n[%i] Contato: %s\n", i+1, get_contact_name(self->contacts[i]));
         printf("Telefone: %s\n", get_contact_number(self->contacts[i]));
+        printf("Idade: %d\n", get_contact_age(self->contacts[i]));
     }
 }
 
@@ -63,13 +64,14 @@ void export_to_csv(Agenda* self) {
         return;
     }
 
-    fprintf(file, "ID,Name,Number\n");
+    fprintf(file, "ID,Name,Number,Age\n");
 
     for (int i = 0; i < self->quantContacts; i++) {
-        fprintf(file, "%d,%s,%s\n", 
+        fprintf(file, "%d,%s,%s,%d\n", 
             i, 
             get_contact_name(self->contacts[i]), 
-            get_contact_number(self->contacts[i])
+            get_contact_number(self->contacts[i]),
+            get_contact_age(self->contacts[i])
         );
     }
 
@@ -81,6 +83,7 @@ void list_contact_by_name(Agenda* self, char* name) {
         if(strcmp(get_contact_name(self->contacts[i]), name) == 0) {
             printf("Contato: %s\n", get_contact_name(self->contacts[i]));
             printf("Telefone: %s\n", get_contact_number(self->contacts[i]));
+            printf("Idade: %d\n", get_contact_age(self->contacts[i]));
             return;
         }
     }
